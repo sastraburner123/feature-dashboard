@@ -4,7 +4,7 @@ import { BrowserModule, provideClientHydration, withEventReplay } from '@angular
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
 import { LoginComponent } from './login-component/login-component';
-import { DashboardComponent } from './dashboard-component/dashboard-component';
+import { DashboardComponent } from './dashboard.component/dashboard.component';
 import { HistoryComponent } from './history-component/history-component';
 import { TransferComponent } from './transfer-component/transfer-component';
 import { HttpinterceptorService } from './httpinterceptor-service';
@@ -14,7 +14,6 @@ import { FormsModule } from '@angular/forms';
 @NgModule({
   declarations: [
     App,
-    DashboardComponent,
     HistoryComponent,
     TransferComponent
   ],
@@ -22,6 +21,8 @@ import { FormsModule } from '@angular/forms';
     BrowserModule,
     AppRoutingModule,
     HttpClientModule,
+    DashboardComponent,
+
     FormsModule
   ],
   providers: [
