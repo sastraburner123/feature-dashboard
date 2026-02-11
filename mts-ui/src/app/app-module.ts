@@ -7,20 +7,31 @@ import { LoginComponent } from './login-component/login-component';
 import { DashboardComponent } from './dashboard-component/dashboard-component';
 import { HistoryComponent } from './history-component/history-component';
 import { TransferComponent } from './transfer-component/transfer-component';
+import { HttpinterceptorService } from './httpinterceptor-service';
+import { HTTP_INTERCEPTORS, HttpClientModule, provideHttpClient, withFetch } from '@angular/common/http';
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
     App,
-    LoginComponent,
     DashboardComponent,
     HistoryComponent,
     TransferComponent
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    HttpClientModule,
+    FormsModule
   ],
   providers: [
+    {
+      provide : HTTP_INTERCEPTORS,
+      useClass : HttpinterceptorService,
+      multi : true
+    },
+    provideClientHydration(),
+    provideHttpClient(withFetch()),
     provideBrowserGlobalErrorListeners(),
     provideClientHydration(withEventReplay()),
   ],
